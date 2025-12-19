@@ -1,0 +1,37 @@
+class CuentaBancaria:  # Define la clase principal
+    def __init__(self, titular="Anónimo", saldo_inicial=0):  # Constructor con valores por defecto
+        self.titular = titular  # Atributo: nombre del titular
+        self.saldo = saldo_inicial  # Atributo: saldo de la cuenta
+    
+    def depositar(self, cantidad):  # Método para depositar dinero
+        self.saldo += cantidad  # Aumenta el saldo
+        return f"Depósito exitoso. Nuevo saldo: ${self.saldo}"
+    
+    def retirar(self, cantidad):  # Método para retirar dinero
+        if cantidad > self.saldo:  # Verifica si hay fondos suficientes
+            return "Error: Fondos insuficientes"  # Mensaje de error
+        self.saldo -= cantidad  # Disminuye el saldo
+        return f"Retiro exitoso. Nuevo saldo: ${self.saldo}"
+    
+    def consultar_saldo(self):  # Método para consultar saldo
+        return f"Saldo actual: ${self.saldo}"  # Retorna el saldo
+    
+    def transferir(self, otra_cuenta, cantidad):  # Método para transferir
+        if cantidad > self.saldo:  # Verifica fondos
+            return "Error: Fondos insuficientes para transferir"
+        self.saldo -= cantidad  # Descuenta de esta cuenta
+        otra_cuenta.saldo += cantidad  # Suma a la otra cuenta
+        return f"Transferencia exitosa. Tu saldo: ${self.saldo}"
+
+# Programa principal
+if __name__ == "__main__":  # Verifica si es el archivo principal
+    cuenta1 = CuentaBancaria("Juan Castillo", 1000)  # Crea primera cuenta
+    cuenta2 = CuentaBancaria("Susana Castillo", 500)  # Crea segunda cuenta
+    
+    print(f"=== Cuenta de {cuenta1.titular} ===")  # Muestra titular
+    print(cuenta1.consultar_saldo())  # Consulta saldo inicial
+    print(cuenta1.depositar(500))  # Deposita $500
+    print(cuenta1.retirar(200))  # Retira $200
+    print(cuenta1.transferir(cuenta2, 300))  # Transfiere $300 a cuenta2
+    print(f"\n=== Cuenta de {cuenta2.titular} ===")  # Muestra segunda cuenta
+    print(cuenta2.consultar_saldo())  # Muestra saldo de Susana
